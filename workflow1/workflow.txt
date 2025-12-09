@@ -1,0 +1,61 @@
+tran ha linh/kha banh/tien bip/truong con/... idol tiktok day chung khoan, sua xe dien, day code, 
+
+1. download youtube video day chung khoan - done
+2. trancribe = pho whisper -> txt file with timestamp - done
+3. voice clone = F5-TTS ra giong idol tiktok - done, but only tran ha linh is okay, need to fine tune kha banh ...
+4. tao clip co face idol bang wav2lip lipsync - done but low quality -> to fix
+5. ghep video goc va video lipsync = moviepy/c++ - easy
+
+vi du: https://www.tiktok.com/@svitnc/video/7518407147311435015?q=kha%20banh%20day%20code&t=1764312519252
+
+
+API
+
+1. F5-TTS 
+2. whisper
+3. lip sync
+4. video edit
+------
+
+write code in folder /home/psilab/WORKFLOW-AI/workflow1 
+to do:
+
+1. download youtube video get mp4 and wav file
+
+/home/psilab/TRANSCRIBE-AUDIO-TO-TEXT-WHISPER/scripts/download_youtube_video.py
+
+python scripts/download_youtube_video.py "https://www.youtube.com/watch?v=FV4RBWSrlAU" --output temp/downloads
+
+2. transcribe wav file in step 1 into txt 
+
+/home/psilab/TRANSCRIBE-AUDIO-TO-TEXT-WHISPER/scripts/transcribe_phowhisper.py
+
+python scripts/transcribe_phowhisper.py temp/downloads/202512051003/audio.wav --model phowhisper
+
+text is /home/psilab/TRANSCRIBE-AUDIO-TO-TEXT-WHISPER/temp/downloads/202512051003/audio.wav
+
+3. use f5 tts to convert txt in step 2 into wav using 1 type voice clone 
+
+/home/psilab/F5-TTS-Vietnamese/script_infer/infer_tran_ha_linh.sh
+
+output wav is /home/psilab/F5-TTS-Vietnamese/output/tran_ha_linh_trimmed_output.wav
+
+4. use lip sync to convert wav into mp4
+
+/home/psilab/LIP-SYNC-float-fast/generate.py
+
+python generate.py --ref_path assets/thl2.PNG --aud_path assets/thl_trimmed.wav --seed 15 --a_cfg_scale 2 --e_cfg_scale 1 --ckpt_path ./checkpoints/float.pth
+
+output mp4 file /home/psilab/LIP-SYNC-float-fast/results/2025-12-04T14-29-29-thl2-thl_trimmed-nfe10-seed15-acfg2.0-ecfg1.0-None.mp4
+
+5. concat mp4 in step 1 and step4
+
+/home/psilab/VIDEO_EDIT_TOOL_BOX/script_use_case/chung_khoan/ghep_clip_ffmpeg.py
+
+output mp4 combined /home/psilab/VIDEO_EDIT_TOOL_BOX/output/chung_khoan
+--
+Requirements:
+- make it simple, dont try catch complex unneeded logi
+- easy to read and debug
+- examine other related file if needed to make sure it work
+- print progress of each step in simple message

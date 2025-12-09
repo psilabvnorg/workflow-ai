@@ -1,0 +1,4 @@
+python test_steps.py step4 /home/psilab/F5-TTS-Vietnamese/output/test_tts_output.wav
+
+
+python test_steps.py step5 "/home/psilab/LIP-SYNC-float-fast/results/2025-12-05T20-16-55-thl2-test_tts_output-batch-nfe10-seed15-acfg2.0-ecfg1.0-neutral.mp4" "/home/psilab/TRANSCRIBE-AUDIO-TO-TEXT-WHISPER/temp/downloads/202512051245/video.mp4"

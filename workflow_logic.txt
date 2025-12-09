@@ -1,0 +1,10 @@
+workflow1
+
+input: youtube URL
+output: lipsync video + youtube content
+
+workflow2
+
+input: text, 
+output: lipsync video + youtube content with powerpoint slide
+model to auto create slide
